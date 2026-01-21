@@ -3,18 +3,12 @@ import pandas as pd
 
 #extract
 def extract(caminho_csv):
-    """
-    Lê os dados brutos a partir de um arquivo CSV.
-    """
     df = pd.read_csv(caminho_csv)
     return df
 
 
 #transform
 def transform(df):
-    """
-    Cria uma mensagem personalizada para cada usuário.
-    """
     df = df.copy()
 
     df["mensagem"] = df["nome"].apply(
@@ -26,9 +20,6 @@ def transform(df):
 
 #load
 def load(df, caminho_saida):
-    """
-    Salva o resultado final em um novo arquivo CSV.
-    """
     df.to_csv(caminho_saida, index=False)
 
 
